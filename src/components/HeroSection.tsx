@@ -1,0 +1,101 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import HeroPartnerStrip from "@/components/HeroPartnerStrip";
+import { HERO_METRICS, PORTAL_LOGIN_URL } from "@/data/dtpContent";
+
+export default function HeroSection() {
+  return (
+    <section className="relative bg-white overflow-hidden">
+      {/* Subtle light red radial glow */}
+      <div
+        className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#D6001C]/[0.04] blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative site-container pt-5 pb-10 sm:pt-8 sm:pb-12 lg:pt-12 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 xl:gap-14 items-center">
+          {/* Left Content — Clean without top eyebrow pill */}
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div className="space-y-3.5 sm:space-y-4">
+              <h1 className="text-[30px] sm:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-tight text-zinc-950 leading-[1.08]">
+                Build Your Skills,
+                <span className="block text-[#D6001C] mt-1">
+                  Shape Your Future.
+                </span>
+              </h1>
+              <p className="text-[13px] sm:text-sm lg:text-base text-zinc-600 max-w-xl leading-relaxed">
+                <strong className="text-zinc-900 font-semibold">
+                  Digital Talent Program (DTP)
+                </strong>{" "}
+                SMK Telkom Sidoarjo membekali siswa kelas XI SIJA &amp; TJAT melalui 9 bidang spesialisasi bersama guru produktif, mitra industri, dan praktisi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <a
+                href="#bidang"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 py-3 sm:px-6 sm:py-3.5 bg-[#D6001C] hover:bg-[#A30015] text-white text-xs sm:text-sm font-semibold whitespace-nowrap rounded-full transition-all shadow-md shadow-[#D6001C]/20 cursor-pointer"
+              >
+                <span>Eksplor 9 Bidang</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              </a>
+              <a
+                href={PORTAL_LOGIN_URL}
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 py-3 sm:px-6 sm:py-3.5 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-900 text-xs sm:text-sm font-semibold whitespace-nowrap rounded-full transition-colors cursor-pointer"
+              >
+                <span className="sm:hidden">Masuk Portal</span>
+                <span className="hidden sm:inline">Masuk Portal DTP</span>
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Layered Modern Visual Collage (DSC05584 diagonal + Fiber Optic hands-on) */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative max-w-[640px] lg:ml-auto">
+              {/* Primary Campus Frame */}
+              <div className="rounded-3xl overflow-hidden bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-950/5">
+                <img
+                  src="/media/kampus-hero.webp"
+                  alt="Gedung utama SMK Telkom Sidoarjo"
+                  className="w-full aspect-[16/11] object-cover"
+                />
+              </div>
+
+              {/* Secondary Offset Practice Frame (clean, no fabricated label) */}
+              <div className="hidden sm:block absolute -bottom-6 -left-3 lg:-left-5 w-44 lg:w-52 xl:w-60 rounded-2xl overflow-hidden bg-white p-1.5 shadow-xl shadow-zinc-950/12 ring-1 ring-zinc-200/80">
+                <img
+                  src="/media/praktek-fiber-fokus.webp"
+                  alt="Siswa SMK Telkom Sidoarjo melakukan tes praktik terminasi fiber optik"
+                  className="w-full aspect-[4/3] object-cover rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Clean Metrics Row */}
+        <div className="mt-10 sm:mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
+          {HERO_METRICS.map((metric) => (
+            <div
+              key={metric.label}
+              className="rounded-2xl bg-[#F7F7F8] p-3.5 sm:p-5 lg:p-6 transition-colors hover:bg-zinc-100/90"
+            >
+              <p className="text-xl sm:text-2xl xl:text-3xl font-semibold tracking-tight text-zinc-950 tabular-nums">
+                {metric.value}
+              </p>
+              <p className="mt-1 text-xs sm:text-sm font-semibold text-zinc-900">
+                {metric.label}
+              </p>
+              <p className="mt-0.5 text-[11px] sm:text-xs text-zinc-500 leading-snug sm:leading-relaxed">
+                {metric.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Interactive Partner Logo Strip — clicking selects matching bidang */}
+        <HeroPartnerStrip />
+      </div>
+    </section>
+  );
+}

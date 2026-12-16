@@ -13,6 +13,7 @@ export interface BidangSpec {
     md: string;
   };
   partnerLogoRounded?: boolean;
+  simpleSummary: string;
   summary: string;
   coreSkills: string[];
   supportingSkills: string[];
@@ -146,6 +147,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLabel: "PT Floo Integra Digital",
     partnerLabelPosition: "bottom",
     partnerLogoClass: { sm: "h-4", md: "h-6" },
+    simpleSummary:
+      "Belajar membuat website dan aplikasi dari nol sampai siap dipakai pengguna.",
     summary:
       "Mempelajari cara membuat website dan aplikasi mulai dari merancang database, menulis kode program, menghubungkan data melalui API, hingga mempublikasikan aplikasi.",
     coreSkills: [
@@ -180,6 +183,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLabel: "PT Radnet Digital Indonesia",
     partnerLabelPosition: "bottom",
     partnerLogoClass: { sm: "h-5", md: "h-7" },
+    simpleSummary:
+      "Belajar mengatur server agar jaringan dan layanan digital berjalan stabil serta aman.",
     summary:
       "Mempelajari cara mengelola server agar dapat digunakan bersama secara aman, stabil, serta mendukung berbagai layanan di lingkungan sekolah maupun perusahaan.",
     coreSkills: [
@@ -214,6 +219,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLabel: "PT Global Infra Teknologi",
     partnerLabelPosition: "bottom",
     partnerLogoClass: { sm: "h-4", md: "h-5" },
+    simpleSummary:
+      "Belajar memasang kabel fiber optik, router, dan perangkat jaringan dari lab hingga gedung.",
     summary:
       "Pembangunan dan pengelolaan infrastruktur jaringan komputer serta telekomunikasi, mulai dari instalasi fiber optik, konfigurasi perangkat, hingga pengujian sesuai standar industri.",
     coreSkills: [
@@ -244,6 +251,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partner: "Lakku Studio",
     partnerLogo: "/partners/lakku.webp",
     partnerLogoClass: { sm: "h-5", md: "h-7" },
+    simpleSummary:
+      "Belajar membuat desain grafis, tampilan aplikasi (UI), ilustrasi, foto, video, dan animasi.",
     summary:
       "Mempelajari cara merancang komunikasi visual melalui desain grafis, UI Design, ilustrasi, motion graphic, fotografi, videografi, dan editorial design sesuai kebutuhan industri.",
     coreSkills: [
@@ -288,6 +297,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLogo: "/partners/teknoprivat.webp",
     partnerLabel: "Teknoprivat",
     partnerLogoClass: { sm: "h-4", md: "h-5" },
+    simpleSummary:
+      "Belajar merakit perangkat pintar bersensor yang bisa dipantau dan dikendalikan lewat internet.",
     summary:
       "Mempelajari cara menghubungkan perangkat elektronik dengan internet sehingga dapat melakukan monitoring, pengendalian, dan otomasi secara real-time.",
     coreSkills: [
@@ -329,6 +340,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partner: "Google Cloud Dev",
     partnerLogo: "/partners/google-cloud.webp",
     partnerLogoClass: { sm: "h-3.5", md: "h-[18px]" },
+    simpleSummary:
+      "Belajar menaruh dan menjaga aplikasi agar tetap online dan otomatis berjalan di layanan cloud.",
     summary:
       "Mempelajari cara mengelola server berbasis cloud untuk menyimpan data, menjalankan aplikasi, melakukan deployment, serta memonitor layanan digital.",
     coreSkills: [
@@ -371,6 +384,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partner: "Telkom University",
     partnerLogo: "/partners/telu.webp",
     partnerLogoClass: { sm: "h-4", md: "h-6" },
+    simpleSummary:
+      "Belajar melatih komputer mengolah data, mengenali gambar atau teks, dan membuat fitur AI.",
     summary:
       "Berfokus pada pengembangan teknologi Artificial Intelligence melalui analisis data, Machine Learning, Natural Language Processing (NLP), Computer Vision, serta implementasi model AI.",
     coreSkills: [
@@ -416,6 +431,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLabel: "PT Titian Kreatif Solutama",
     partnerLabelPosition: "bottom",
     partnerLogoClass: { sm: "h-4", md: "h-6" },
+    simpleSummary:
+      "Belajar memasarkan produk lewat media sosial, konten kreatif, iklan digital, dan analisis performa.",
     summary:
       "Mempelajari strategi pemasaran digital melalui media sosial, pembuatan konten, optimasi mesin pencari (SEO/SEM), iklan digital, serta analisis performa kampanye.",
     coreSkills: [
@@ -459,6 +476,8 @@ export const BIDANG_SPECS: BidangSpec[] = [
     partnerLabel: "Cybersecurity.or.id",
     partnerLogoClass: { sm: "h-5", md: "h-7" },
     partnerLogoRounded: true,
+    simpleSummary:
+      "Belajar menguji celah keamanan sistem, melindungi jaringan, dan menjaga data dari ancaman siber.",
     summary:
       "Mempelajari keamanan sistem informasi, jaringan, aplikasi, dan data melalui identifikasi kerentanan, pengujian keamanan, serta penerapan kontrol keamanan.",
     coreSkills: [
@@ -767,3 +786,76 @@ export const PARENT_ROLES = [
     detail: "Berdiskusi aktif dengan wali kelas dan pembimbing mengenai progres anak.",
   },
 ] as const;
+
+export const AUDIENCE_PATHS = [
+  {
+    role: "Siswa",
+    headline: "Temukan bidang yang cocok",
+    desc: "Pahami gambaran tiap spesialisasi, proyek lintas bidang, dan prospek karier.",
+    cta: "Lihat 9 Bidang",
+    href: "#bidang",
+  },
+  {
+    role: "Orang Tua / Wali",
+    headline: "Pahami peminatan & progres",
+    desc: "Alur seleksi transparan berbasis tes potensi, pendampingan, hingga kesiapan PKL.",
+    cta: "Panduan Orang Tua",
+    href: "#orang-tua",
+  },
+  {
+    role: "Guru Internal",
+    headline: "Sinergi pembinaan Rabu–Kamis",
+    desc: "Peran guru produktif dalam membekali fondasi teori serta memantau perkembangan siswa.",
+    cta: "Peran Pendidik",
+    href: "#ekosistem-peran",
+  },
+  {
+    role: "Mitra Industri",
+    headline: "Kolaborasi & mentoring nyata",
+    desc: "Berbagi studi kasus, pendampingan praktisi Kamis, hingga evaluasi proyek siswa.",
+    cta: "Peluang Kolaborasi",
+    href: "#ekosistem-peran",
+  },
+] as const;
+
+export const PARENT_FAQS = [
+  {
+    q: "Apakah anak harus sudah bisa pemrograman atau punya skill teknis sebelumnya?",
+    a: "Tidak wajib. Program dirancang bertahap: setiap hari Rabu siswa dibekali teori, fundamental, dan latihan dasar bersama guru produktif sekolah sebelum mempraktikkan proyek pada hari Kamis.",
+  },
+  {
+    q: "Bagaimana sekolah menentukan bidang yang sesuai untuk anak?",
+    a: "Setiap siswa wajib mencoba minimal 4 bidang pada masa pengenalan dan memilih 3 prioritas minat, lalu dipadukan dengan hasil Digital Aptitude Test (DAT), Career Interview, tes praktik, dan portofolio.",
+  },
+  {
+    q: "Bagaimana jika bidang rekomendasi tes berbeda dengan keinginan awal anak?",
+    a: "Sekolah mengundang siswa dan orang tua melalui sesi Career Counseling untuk berdiskusi dan mengevaluasi potensi terbaik agar penempatan tetap realistis dan nyaman dijalani.",
+  },
+  {
+    q: "Bagaimana perkembangan dan hasil belajar anak selama DTP dipantau?",
+    a: "Kehadiran, logbook harian, jurnal sesi Rabu–Kamis, hingga dokumentasi karya dan sertifikat siswa terekam di Portal DTP dan berjalan beriringan dengan peran komunikasi wali murid.",
+  },
+] as const;
+
+export const ECOSYSTEM_ROLES = {
+  teacher: {
+    tag: "Peran Pendidik",
+    title: "Guru Produktif SMK Telkom Sidoarjo",
+    desc: "Menjadi fondasi utama keberlanjutan belajar siswa agar materi sekolah nyambung langsung dengan standar praktik industri.",
+    points: [
+      "Mengampu Internal Learning Session setiap Rabu (konsep, fundamental, & simulasi)",
+      "Menyelaraskan kesiapan siswa sebelum praktik langsung di hari Kamis",
+      "Memantau presensi, jurnal kelas, logbook harian, dan capaian portofolio di Portal DTP",
+    ],
+  },
+  industry: {
+    tag: "Peluang Kolaborasi",
+    title: "Mitra & Praktisi Industri",
+    desc: "Menghadirkan pengalaman dunia kerja nyata ke ruang kelas XI SIJA & TJAT melalui kolaborasi terstruktur tiap pekan.",
+    points: [
+      "Mentoring & pendampingan langsung pada Industry Practice Session setiap Kamis",
+      "Berbagi studi kasus riil, workshop terapan, dan project review lintas bidang",
+      "Evaluasi relevansi kompetensi serta penjajakan kesiapan talenta menuju PKL",
+    ],
+  },
+} as const;

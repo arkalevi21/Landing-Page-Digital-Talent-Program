@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import SmoothAnchorHandler from "@/components/SmoothAnchorHandler";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -31,6 +32,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={plusJakarta.variable}>
       <body className="bg-white text-zinc-900 font-sans antialiased selection:bg-[#D6001C] selection:text-white">
+        <SmoothAnchorHandler />
         {children}
       </body>
     </html>

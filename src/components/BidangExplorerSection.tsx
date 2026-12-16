@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,7 +9,6 @@ import {
   Building2,
   Camera,
   Car,
-  ChevronDown,
   Globe,
   MonitorSmartphone,
   ScanFace,
@@ -37,10 +37,12 @@ const BIDANG_BY_CODE = new Map(BIDANG_SPECS.map((b) => [b.code, b]));
 
 export default function BidangExplorerSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [highlightedMobileCode, setHighlightedMobileCode] = useState<string | null>(
+    null
+  );
   const [selectedProjectTitle, setSelectedProjectTitle] = useState(
     COLLABORATION_PROJECTS[0].title
   );
-  const [mobileExtraOpen, setMobileExtraOpen] = useState(false);
   const [showAllProjectsMobile, setShowAllProjectsMobile] = useState(false);
   const touchStartXRef = useRef<number | null>(null);
   const tabStripRef = useRef<HTMLDivElement | null>(null);
@@ -58,7 +60,10 @@ export default function BidangExplorerSection() {
       const code = (event as CustomEvent<{ code?: string }>).detail?.code;
       if (!code) return;
       const foundIdx = BIDANG_SPECS.findIndex((b) => b.code === code);
-      if (foundIdx >= 0) setActiveIndex(foundIdx);
+      if (foundIdx >= 0) {
+        setActiveIndex(foundIdx);
+        setHighlightedMobileCode(code);
+      }
     };
     window.addEventListener("dtp:select-bidang", onSelectBidang);
     return () =>
@@ -165,12 +170,17 @@ export default function BidangExplorerSection() {
               9 Bidang Keahlian DTP
             </h2>
             <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
-              Geser atau pilih bidang di bawah untuk melihat materi, tools, dan
-              prospek karir setiap bidang.
+              <span className="sm:hidden">
+                Pilih bidang di bawah untuk membuka halaman detail materi, tools, dan prospek karir.
+              </span>
+              <span className="hidden sm:inline">
+                Geser atau pilih bidang di bawah untuk melihat materi, tools, dan
+                prospek karir setiap bidang.
+              </span>
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-end shrink-0">
+          <div className="hidden sm:flex items-center gap-2 self-start sm:self-end shrink-0">
             <div className="text-sm font-medium text-zinc-400 tabular-nums mr-1 overflow-hidden">
               <span
                 key={activeIndex}
@@ -200,8 +210,49 @@ export default function BidangExplorerSection() {
           </div>
         </div>
 
-        {/* Carousel */}
-        <div className="space-y-3 sm:space-y-4">
+        {/* Mobile: Vertical Compact List (Each links to dedicated spacious detail page) */}
+        <div className="sm:hidden space-y-2.5">
+          {BIDANG_SPECS.map((bidang) => {
+            const isHighlighted = highlightedMobileCode === bidang.code;
+            return (
+              <Link
+                key={bidang.code}
+                href={`/bidang/${bidang.code.toLowerCase()}/`}
+                className={`block rounded-2xl bg-white px-4 py-3.5 ring-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C] ${
+                  isHighlighted
+                    ? "ring-[#D6001C]/50 shadow-xs"
+                    : "ring-zinc-200/80 hover:ring-zinc-300"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <PartnerMark
+                      bidang={bidang}
+                      size="sm"
+                      align="responsive-end"
+                    />
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F7F7F8] ring-1 ring-zinc-200/70 text-[11px] font-semibold text-[#D6001C] shrink-0">
+                    <span>Lihat Detail</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+
+                <h3 className="mt-2.5 text-[15px] font-semibold text-zinc-950 tracking-tight leading-snug">
+                  {bidang.name}
+                </h3>
+
+                <p className="mt-1 text-xs text-zinc-600 leading-relaxed">
+                  {bidang.simpleSummary}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Tablet & Desktop: Tab Strip + Interactive Carousel */}
+        <div className="hidden sm:block space-y-4">
           {/* Quick Selectable Bidang Tabs: 1-row swipeable on mobile, wrapped on sm+ */}
           <div
             ref={tabStripRef}
@@ -290,9 +341,17 @@ export default function BidangExplorerSection() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10">
                       {/* Left */}
                       <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                        <p className="text-sm sm:text-[15px] text-zinc-700 leading-[1.65] max-w-2xl">
-                          {bidang.summary}
-                        </p>
+                        <div className="space-y-2 max-w-2xl">
+                          <p className="text-sm sm:text-base font-semibold text-zinc-950 leading-snug">
+                            <span className="inline-block mr-2 px-2 py-0.5 rounded-md bg-red-50 text-[#D6001C] text-[10px] font-semibold uppercase tracking-wider align-middle">
+                              Gambaran Singkat
+                            </span>
+                            {bidang.simpleSummary}
+                          </p>
+                          <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                            {bidang.summary}
+                          </p>
+                        </div>
 
                         <div className="space-y-3">
                           <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
@@ -339,41 +398,7 @@ export default function BidangExplorerSection() {
                           </div>
                         </div>
 
-                        {/* Mobile Collapsible Toggle for Secondary Details */}
-                        <div className="sm:hidden pt-1">
-                          <button
-                            type="button"
-                            onClick={() => setMobileExtraOpen((prev) => !prev)}
-                            aria-expanded={mobileExtraOpen}
-                            className="w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#F7F7F8] hover:bg-zinc-100 ring-1 ring-zinc-200/75 text-xs font-semibold text-zinc-800 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
-                          >
-                            <span>
-                              {mobileExtraOpen
-                                ? "Tutup Tools & Proyek Terpadu"
-                                : `Lihat Tools (${bidang.tools.length}) & Proyek Terpadu`}
-                            </span>
-                            <ChevronDown
-                              className={`w-4 h-4 text-zinc-500 transition-transform duration-200 ${
-                                mobileExtraOpen ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
-                        </div>
-
-                        <div
-                          className={`${
-                            mobileExtraOpen ? "block" : "hidden"
-                          } sm:block space-y-5`}
-                        >
-                          <div className="sm:hidden border-l-2 border-[#D6001C]/30 pl-3">
-                            <p className="text-xs text-zinc-500 leading-relaxed">
-                              <span className="font-semibold text-zinc-700">
-                                Kompetensi Pendukung ·{" "}
-                              </span>
-                              {bidang.supportingSkills.join(" · ")}
-                            </p>
-                          </div>
-
+                        <div className="space-y-5">
                           <div className="space-y-2.5">
                             <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                               Tools &amp; Teknologi

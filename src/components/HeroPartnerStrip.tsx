@@ -19,7 +19,7 @@ export default function HeroPartnerStrip() {
       <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500 text-center mb-4 sm:mb-6">
         Mitra Industri &amp; Praktisi Pendamping
       </p>
-      <div className="max-w-5xl mx-auto flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory overscroll-x-contain -mx-4 px-4 scroll-px-4 pr-6 sm:mx-0 sm:px-0 sm:pr-0 py-1 -my-1 gap-x-7 sm:gap-x-8 lg:gap-x-10 gap-y-5">
+      <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory overscroll-x-contain -mx-4 px-4 scroll-px-4 pr-6 sm:max-w-5xl sm:mx-auto sm:px-0 sm:pr-0 py-1 gap-x-7 sm:gap-x-8 lg:gap-x-10 gap-y-5">
         {BIDANG_SPECS.map((bidang) => (
           <button
             key={bidang.code}

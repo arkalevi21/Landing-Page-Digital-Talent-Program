@@ -21,6 +21,7 @@ import {
 import {
   DAT_WEIGHTS,
   LONG_ROADMAP,
+  PARENT_FAQS,
   PARENT_ROLES,
 } from "@/data/dtpContent";
 
@@ -77,6 +78,7 @@ export default function RoadmapAndParentsSection() {
   const [mobileStageIdx, setMobileStageIdx] = useState<number>(0);
   const [activeDatIdx, setActiveDatIdx] = useState<number | null>(null);
   const [activeParentIdx, setActiveParentIdx] = useState<number>(0);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const activeDat = activeDatIdx !== null ? DAT_WEIGHTS[activeDatIdx] : null;
 
   const progressLength =
@@ -152,13 +154,12 @@ export default function RoadmapAndParentsSection() {
   };
 
   return (
-    <section
-      id="roadmap"
-      className="bg-[#F7F7F8] py-12 sm:py-16 lg:py-24 scroll-mt-20 overflow-x-clip"
-    >
-      <div className="site-container space-y-12 sm:space-y-16">
-        {/* Long Roadmap 01 - 07 with Edge-to-Edge Racing Track */}
-        <div className="space-y-8">
+    <div id="roadmap" className="scroll-mt-20 overflow-x-clip">
+      {/* Section: 7-Stage Roadmap (Gray Surface) */}
+      <section className="bg-[#F7F7F8] pt-12 pb-12 sm:pt-16 sm:pb-14 lg:pt-24 lg:pb-14">
+        <div className="site-container">
+          {/* Long Roadmap 01 - 07 with Edge-to-Edge Racing Track */}
+          <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-xl space-y-2">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
@@ -482,23 +483,27 @@ export default function RoadmapAndParentsSection() {
             })}
           </div>
         </div>
+        </div>
+      </section>
 
-        {/* Selection & Parents Split — Editorial Donut Breakdown + Connected Parent Thread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch pt-2">
-          {/* Left: Transparansi Pemetaan & Interactive DAT Donut */}
-          <div className="lg:col-span-7 rounded-3xl bg-white p-5 sm:p-8 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between gap-6 sm:gap-7">
-            <div className="space-y-6">
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-                  Pemetaan Peminatan
-                </p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
-                  Seleksi Transparan Berbasis Minat &amp; Potensi
-                </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
-                  Penempatan bidang memadukan minat siswa, hasil Digital Aptitude Test (DAT), Career Interview &amp; Tes Praktik, serta portofolio agar tepat sasaran.
-                </p>
-              </div>
+      {/* Selection & Parents: Separate Full-Bleed White/Gray Sections on Mobile, 2-Col White Cards on Gray Surface on Desktop */}
+      <div id="orang-tua" className="lg:bg-[#F7F7F8] lg:pb-24 scroll-mt-24">
+        <div className="lg:site-container grid grid-cols-1 lg:grid-cols-12 lg:gap-8 items-stretch">
+          {/* Left: Transparansi Pemetaan & Interactive DAT Donut (Mobile = White Section, Desktop = White Card) */}
+          <section className="bg-white py-10 sm:py-12 lg:py-0 lg:col-span-7 lg:rounded-3xl lg:p-8 lg:ring-1 lg:ring-zinc-200/80 lg:shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between">
+            <div className="max-lg:site-container flex-1 flex flex-col justify-between gap-6 sm:gap-7">
+              <div className="space-y-6">
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                    Pemetaan Peminatan
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
+                    Seleksi Transparan Berbasis Minat &amp; Potensi
+                  </h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
+                    Penempatan bidang memadukan minat siswa, hasil Digital Aptitude Test (DAT), Career Interview &amp; Tes Praktik, serta portofolio agar tepat sasaran.
+                  </p>
+                </div>
 
               {/* Unified 3-Step Selection Strip */}
               <div className="grid grid-cols-3 divide-x divide-zinc-200/80 rounded-2xl bg-[#F8F8FA] ring-1 ring-zinc-200/70">
@@ -639,92 +644,153 @@ export default function RoadmapAndParentsSection() {
               </div>
             </div>
 
-            {/* Clean Editorial Left-Border Note for Career Counseling */}
-            <div className="border-l-2 border-[#D6001C] pl-4 py-0.5">
-              <p className="text-xs sm:text-[13px] text-zinc-600 leading-relaxed">
-                <strong className="text-zinc-900 font-semibold">
-                  Pendampingan Career Counseling:
-                </strong>{" "}
-                apabila hasil rekomendasi di luar 3 pilihan utama, sekolah mengundang siswa dan orang tua untuk evaluasi serta diskusi potensi bersama.
-              </p>
-            </div>
-          </div>
-
-          {/* Right: 5 Roles of Parents — Clean White Card with Colored Connected Nodes */}
-          <div className="lg:col-span-5 rounded-3xl bg-white p-5 sm:p-8 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between gap-5 sm:gap-6">
-            <div className="space-y-5 sm:space-y-6">
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-                  Sinergi Wali Murid
-                </p>
-                <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
-                  5 Peran Orang Tua
-                </h3>
-                <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
-                  Pendampingan di rumah menjadi kunci konsistensi siswa sepanjang program.
+              {/* Clean Editorial Left-Border Note for Career Counseling */}
+              <div className="border-l-2 border-[#D6001C] pl-4 py-0.5">
+                <p className="text-xs sm:text-[13px] text-zinc-600 leading-relaxed">
+                  <strong className="text-zinc-900 font-semibold">
+                    Pendampingan Career Counseling:
+                  </strong>{" "}
+                  apabila hasil rekomendasi di luar 3 pilihan utama, sekolah mengundang siswa dan orang tua untuk evaluasi serta diskusi potensi bersama.
                 </p>
               </div>
+            </div>
+          </section>
 
-              {/* Connected Vertical Thread (Accordion on < sm, always expanded on sm+) */}
-              <div className="relative space-y-1">
-                <div
-                  aria-hidden="true"
-                  className="absolute left-[19px] top-5 bottom-5 w-px bg-zinc-200"
-                />
+          {/* Right: 5 Roles of Parents (Mobile = Gray Section, Desktop = White Card) */}
+          <section className="bg-[#F7F7F8] py-10 sm:py-12 lg:py-0 lg:bg-white lg:col-span-5 lg:rounded-3xl lg:p-8 lg:ring-1 lg:ring-zinc-200/80 lg:shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between">
+            <div className="max-lg:site-container flex-1 flex flex-col justify-between gap-5 sm:gap-6">
+              <div className="space-y-5 sm:space-y-6">
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                    Sinergi Wali Murid
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight">
+                    5 Peran Orang Tua
+                  </h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed pt-0.5">
+                    Pendampingan di rumah menjadi kunci konsistensi siswa sepanjang program.
+                  </p>
+                </div>
 
-                {PARENT_ROLES.map((role, idx) => {
-                  const Icon = PARENT_ICONS[idx] ?? HeartHandshake;
-                  const isOpenMobile = activeParentIdx === idx;
-                  return (
-                    <button
-                      key={role.title}
-                      type="button"
-                      onClick={() => setActiveParentIdx(idx)}
-                      aria-expanded={isOpenMobile}
-                      className="w-full text-left group relative flex items-start gap-3.5 rounded-2xl p-2.5 -mx-1 sm:-mx-2.5 min-h-[44px] transition-colors hover:bg-[#F8F8FA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
-                    >
-                      <span className="relative z-10 w-10 h-10 rounded-full bg-[#D6001C] text-white ring-4 ring-white shadow-xs group-hover:bg-[#A30015] group-hover:scale-105 flex items-center justify-center shrink-0 transition-all">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <div className="flex-1 min-w-0 pt-0.5 space-y-0.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-[10px] font-semibold text-[#D6001C] tabular-nums shrink-0">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <p className="text-sm font-semibold text-zinc-950 leading-snug">
-                              {role.title}
-                            </p>
+                {/* Connected Vertical Thread (Accordion on < sm, always expanded on sm+) */}
+                <div className="relative space-y-1">
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-[19px] top-5 bottom-5 w-px bg-zinc-200"
+                  />
+
+                  {PARENT_ROLES.map((role, idx) => {
+                    const Icon = PARENT_ICONS[idx] ?? HeartHandshake;
+                    const isOpenMobile = activeParentIdx === idx;
+                    return (
+                      <button
+                        key={role.title}
+                        type="button"
+                        onClick={() => setActiveParentIdx(idx)}
+                        aria-expanded={isOpenMobile}
+                        className="w-full text-left group relative flex items-start gap-3.5 rounded-2xl p-2.5 -mx-1 sm:-mx-2.5 min-h-[44px] transition-colors hover:bg-white/70 lg:hover:bg-[#F8F8FA] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
+                      >
+                        <span className="relative z-10 w-10 h-10 rounded-full bg-[#D6001C] text-white ring-4 ring-[#F7F7F8] lg:ring-white shadow-xs group-hover:bg-[#A30015] group-hover:scale-105 flex items-center justify-center shrink-0 transition-all">
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        <div className="flex-1 min-w-0 pt-0.5 space-y-0.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="text-[10px] font-semibold text-[#D6001C] tabular-nums shrink-0">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <p className="text-sm font-semibold text-zinc-950 leading-snug">
+                                {role.title}
+                              </p>
+                            </div>
+                            <ChevronDown
+                              className={`sm:hidden w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
+                                isOpenMobile ? "rotate-180 text-[#D6001C]" : ""
+                              }`}
+                            />
                           </div>
-                          <ChevronDown
-                            className={`sm:hidden w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
-                              isOpenMobile ? "rotate-180 text-[#D6001C]" : ""
-                            }`}
-                          />
+                          <p
+                            className={`${
+                              isOpenMobile ? "block" : "hidden"
+                            } sm:block text-xs text-zinc-600 leading-relaxed`}
+                          >
+                            {role.detail}
+                          </p>
                         </div>
-                        <p
-                          className={`${
-                            isOpenMobile ? "block" : "hidden"
-                          } sm:block text-xs text-zinc-600 leading-relaxed`}
-                        >
-                          {role.detail}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-zinc-200/70 lg:border-zinc-100 flex items-center justify-between gap-3 text-xs text-zinc-500">
+                <span>Sinergi rutin setiap Rabu &amp; Kamis</span>
+                <span className="font-semibold text-[#D6001C] shrink-0">
+                  Sekolah × Orang Tua
+                </span>
               </div>
             </div>
-
-            <div className="pt-4 border-t border-zinc-100 flex items-center justify-between gap-3 text-xs text-zinc-500">
-              <span>Sinergi rutin setiap Rabu &amp; Kamis</span>
-              <span className="font-semibold text-[#D6001C] shrink-0">
-                Sekolah × Orang Tua
-              </span>
-            </div>
-          </div>
+          </section>
         </div>
       </div>
-    </section>
+
+      {/* Dedicated Cardless Parent FAQ Section (White Surface on Mobile & Desktop) */}
+      <section
+        id="faq-orang-tua"
+        className="bg-white py-10 sm:py-16 lg:py-20 scroll-mt-20"
+      >
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 items-start">
+          <div className="lg:col-span-4 space-y-1.5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+              Tanya Jawab Orang Tua
+            </p>
+            <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight leading-snug">
+              Hal yang Paling Sering Ditanyakan Wali Murid
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed pt-0.5">
+              Jawaban ringkas seputar kesiapan awal siswa, sistem peminatan, dan pantauan belajar.
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-zinc-200/70">
+            {PARENT_FAQS.map((faq, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={faq.q} className="first:pt-0 last:pb-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full min-h-[44px] py-3.5 sm:py-4 flex items-center justify-between gap-4 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C] rounded-lg"
+                  >
+                    <span
+                      className={`text-xs sm:text-sm font-semibold transition-colors ${
+                        isOpen
+                          ? "text-[#D6001C]"
+                          : "text-zinc-900 group-hover:text-zinc-950"
+                      }`}
+                    >
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isOpen
+                          ? "rotate-180 text-[#D6001C]"
+                          : "text-zinc-400 group-hover:text-zinc-700"
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pb-4 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                      {faq.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

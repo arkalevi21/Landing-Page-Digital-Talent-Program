@@ -1,6 +1,8 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Briefcase, GraduationCap, Users } from "lucide-react";
 import HeroPartnerStrip from "@/components/HeroPartnerStrip";
-import { HERO_METRICS, PORTAL_LOGIN_URL } from "@/data/dtpContent";
+import { AUDIENCE_PATHS, HERO_METRICS } from "@/data/dtpContent";
+
+const AUDIENCE_ICONS = [GraduationCap, Users, BookOpenCheck, Briefcase] as const;
 
 export default function HeroSection() {
   return (
@@ -17,16 +19,16 @@ export default function HeroSection() {
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div className="space-y-3.5 sm:space-y-4">
               <h1 className="text-[30px] sm:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-tight text-zinc-950 leading-[1.08]">
-                Build Your Skills,
+                Build Real Skills,
                 <span className="block text-[#D6001C] mt-1">
-                  Shape Your Future.
+                  Create Real Projects.
                 </span>
               </h1>
               <p className="text-[13px] sm:text-sm lg:text-base text-zinc-600 max-w-xl leading-relaxed">
                 <strong className="text-zinc-900 font-semibold">
                   Digital Talent Program (DTP)
                 </strong>{" "}
-                SMK Telkom Sidoarjo membekali siswa kelas XI SIJA &amp; TJAT melalui 9 bidang spesialisasi bersama guru produktif, mitra industri, dan praktisi.
+                SMK Telkom Sidoarjo membekali siswa kelas XI SIJA &amp; TJAT melalui 9 bidang spesialisasi, pendampingan praktisi industri, dan pengalaman membangun proyek digital nyata.
               </p>
             </div>
 
@@ -39,12 +41,11 @@ export default function HeroSection() {
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </a>
               <a
-                href={PORTAL_LOGIN_URL}
+                href="#jalur-peran"
                 className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-3 py-3 sm:px-6 sm:py-3.5 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-900 text-xs sm:text-sm font-semibold whitespace-nowrap rounded-full transition-colors cursor-pointer"
               >
-                <span className="sm:hidden">Masuk Portal</span>
-                <span className="hidden sm:inline">Masuk Portal DTP</span>
-                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
+                <span>Pilih Peran Anda</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-500 shrink-0" />
               </a>
             </div>
           </div>
@@ -95,6 +96,62 @@ export default function HeroSection() {
 
         {/* Interactive Partner Logo Strip — clicking selects matching bidang */}
         <HeroPartnerStrip />
+
+        {/* Audience Role Shortcuts — 1-click navigation per visitor segment */}
+        <div
+          id="jalur-peran"
+          className="mt-9 sm:mt-11 pt-7 sm:pt-9 border-t border-zinc-100 space-y-4 sm:space-y-5 scroll-mt-24"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                Pintasan Sesuai Peran
+              </p>
+              <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 mt-0.5">
+                Jelajahi DTP Berdasarkan Kebutuhan Anda
+              </h2>
+            </div>
+            <p className="text-xs text-zinc-500">
+              Pilih peran untuk langsung menuju bagian yang paling relevan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-2 sm:gap-2.5 lg:gap-4">
+            {AUDIENCE_PATHS.map((item, idx) => {
+              const Icon = AUDIENCE_ICONS[idx] ?? GraduationCap;
+              return (
+                <a
+                  key={item.role}
+                  href={item.href}
+                  className="group rounded-2xl bg-[#F7F7F8] hover:bg-white px-3.5 py-3 lg:p-5 ring-1 ring-zinc-200/70 hover:ring-[#D6001C]/35 hover:shadow-sm flex flex-row lg:flex-col items-center lg:items-stretch justify-between gap-3 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
+                >
+                  <div className="flex lg:block items-center gap-3 lg:space-y-2 min-w-0">
+                    <span className="lg:hidden w-9 h-9 rounded-xl bg-white ring-1 ring-zinc-200/70 text-[#D6001C] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0 lg:space-y-2">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D6001C]">
+                        <Icon className="hidden lg:block w-3.5 h-3.5 shrink-0" />
+                        <span>{item.role}</span>
+                      </span>
+                      <p className="text-xs sm:text-sm font-semibold text-zinc-950 leading-snug truncate lg:whitespace-normal">
+                        {item.headline}
+                      </p>
+                      <p className="hidden lg:block text-xs text-zinc-600 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-[11px] lg:text-xs font-semibold text-zinc-700 lg:text-zinc-800 group-hover:text-[#D6001C] shrink-0 transition-colors">
+                    <span className="hidden sm:inline">{item.cta}</span>
+                    <ArrowRight className="w-4 h-4 lg:w-3.5 lg:h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

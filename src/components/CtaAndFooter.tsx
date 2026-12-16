@@ -1,8 +1,12 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, Check } from "lucide-react";
 import PartnerMark from "@/components/PartnerMark";
-import { BIDANG_SPECS, PORTAL_LOGIN_URL } from "@/data/dtpContent";
+import {
+  BIDANG_SPECS,
+  ECOSYSTEM_ROLES,
+  PORTAL_LOGIN_URL,
+} from "@/data/dtpContent";
 
 export default function CtaAndFooter() {
   const handleSelectPartner = (code: string) => {
@@ -17,8 +21,120 @@ export default function CtaAndFooter() {
 
   return (
     <div className="bg-white">
+      {/* Ecosystem Section: Internal Teachers & Industry Collaboration (Gray Surface) */}
+      <section
+        id="ekosistem-peran"
+        className="bg-[#F7F7F8] py-10 sm:py-14 lg:py-16 scroll-mt-20"
+      >
+        <div className="site-container space-y-6 sm:space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="max-w-xl space-y-1.5">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                Sinergi Ekosistem DTP
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 leading-[1.15]">
+                Peran Guru Internal &amp; Kolaborasi Mitra Industri
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-zinc-600 max-w-md leading-relaxed lg:text-right">
+              Keberhasilan program ditopang kolaborasi guru produktif sekolah di hari Rabu dan praktisi industri di hari Kamis.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7">
+            {/* Teacher Card */}
+            <div className="rounded-3xl bg-white p-5 sm:p-7 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-semibold">
+                  {ECOSYSTEM_ROLES.teacher.tag}
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                  Sekolah
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight">
+                  {ECOSYSTEM_ROLES.teacher.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  {ECOSYSTEM_ROLES.teacher.desc}
+                </p>
+              </div>
+            </div>
+
+            <ul className="space-y-2.5 pt-4 border-t border-zinc-200/80">
+              {ECOSYSTEM_ROLES.teacher.points.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-800 leading-snug"
+                >
+                  <span className="w-5 h-5 rounded-full bg-zinc-900/10 text-zinc-900 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3 h-3" />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industry Collaboration Card */}
+          <div className="rounded-3xl bg-gradient-to-br from-[#FFF6F7] via-white to-white p-5 sm:p-7 ring-1 ring-[#D6001C]/20 flex flex-col justify-between gap-5">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#D6001C] text-white text-xs font-semibold">
+                  {ECOSYSTEM_ROLES.industry.tag}
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#D6001C]/65">
+                  Industri
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-lg sm:text-xl font-semibold text-zinc-950 tracking-tight">
+                  {ECOSYSTEM_ROLES.industry.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  {ECOSYSTEM_ROLES.industry.desc}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-red-100/80">
+              <ul className="space-y-2.5">
+                {ECOSYSTEM_ROLES.industry.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-800 leading-snug"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-red-50 text-[#D6001C] flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3 h-3" />
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-zinc-500">
+                  Koordinasi melalui Tim DTP &amp; Humas SMK Telkom Sidoarjo
+                </span>
+                <a
+                  href="#proyek-terpadu"
+                  className="inline-flex items-center gap-1 font-semibold text-[#D6001C] hover:underline shrink-0"
+                >
+                  <span>Lihat Proyek Kolaborasi</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </section>
+
       {/* Clean Seamless Editorial CTA Section (White Canvas, No Card) */}
-      <div className="site-container relative py-10 sm:py-14 lg:py-16 overflow-x-clip">
+      <div className="bg-white">
+        <div className="site-container relative py-10 sm:py-14 lg:py-16 overflow-x-clip">
         <img
           src="/brand/DTP_TechAccent_45mm_VEKTOR.svg"
           alt=""
@@ -55,6 +171,7 @@ export default function CtaAndFooter() {
             </a>
           </div>
         </div>
+      </div>
       </div>
 
       {/* Clean Institutional Footer */}

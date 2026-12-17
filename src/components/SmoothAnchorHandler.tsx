@@ -2,10 +2,6 @@
 
 import { useEffect } from "react";
 
-/**
- * Enables smooth scrolling only for same-page `#anchor` clicks while leaving
- * cross-route navigations (e.g. `/bidang/[slug]` <-> `/#bidang`) instant.
- */
 export default function SmoothAnchorHandler() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

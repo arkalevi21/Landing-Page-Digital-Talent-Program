@@ -54,7 +54,7 @@ export const TOOL_LOGO_MAP: Record<string, string> = {
   MySQL: "/tools/mysql.svg",
   Postman: "/tools/postman.svg",
   Docker: "/tools/docker.svg",
-  Linux: "/tools/linux.svg",
+  Linux: "/tools/linux.webp",
   Figma: "/tools/figma.svg",
   "Ubuntu Server": "/tools/ubuntu.svg",
   "Windows Server": "/tools/windows-server.svg",
@@ -111,56 +111,47 @@ export const TOOL_LOGO_MAP: Record<string, string> = {
 };
 
 const SKILL_ICON_MAP: Record<string, LucideIcon> = {
-  // DEV-01
   "Algoritma, HTML, CSS & JavaScript": Code2,
   "PHP / Laravel & Database": Database,
   "REST API & Integrasi Data": Webhook,
   "Git, Docker & Linux": Container,
   "Deployment Aplikasi": Rocket,
-  // NSA-01
   "Linux Server & Windows Server": Server,
   "Virtualization (VMware / Proxmox)": Layers,
   "Active Directory": Users,
   "DNS & DHCP Services": Globe,
   "Web & Database Server": HardDrive,
   "Backup, Recovery & Server Security": ShieldCheck,
-  // NIE-01
   "Desain Infrastruktur Jaringan": Network,
   "Terminasi Jaringan Fiber Optic": Cable,
   "Konfigurasi OLT, ONT, MikroTik, AP & IP CCTV": Router,
   "Pengujian, Analisis & Evaluasi Fiber Optic": Activity,
-  // VCD-01
   "Graphic Design & Branding Visual Identity": Palette,
   "Editorial & Packaging Design": BookOpen,
   "UI Design & Prototype": Layout,
   "Motion Graphic": Film,
   "Photography, Videography & Film Production": Camera,
   "Digital Illustration": PenTool,
-  // IOT-01
   "ESP32 & MicroPython Programming": Cpu,
   "Sensor & Actuator Integration": Radio,
   "IoT Communication (HTTP & MQTT)": Wifi,
   "IoT Dashboard & Flask Web Development": Gauge,
   "SQLite Database, PLC & HMI": SlidersHorizontal,
-  // CLD-01
   "Dasar Cloud Computing & Linux Server": Cloud,
   "Virtualisasi, Docker & Containerization": Box,
   "Cloud Storage & Cloud Deployment": UploadCloud,
   "CI/CD Dasar & Monitoring Server": GitBranch,
   "Infrastructure as Code & Cloud Security Dasar": FileCode2,
-  // AIS-01
   "Python & Data Collection / EDA": BarChart3,
   "Machine Learning & Deep Learning Dasar": Brain,
   "Natural Language Processing (NLP)": MessageSquareText,
   "Computer Vision": ScanEye,
   "Model Training, Evaluation & Deployment": Gauge,
-  // DMS-01
   "Market Research & Buyer Persona": Target,
   "Branding, Copywriting & Content Marketing": Megaphone,
   "Social Media & Video Marketing": Share2,
   "SEO, SEM & Digital Advertising": Search,
   "Marketplace Management & Analytics": ShoppingBag,
-  // SEC-01
   "Linux & Network Security": Lock,
   "Infrastructure Hardening & Firewall": ShieldAlert,
   "Vulnerability Assessment & Penetration Testing": Bug,
@@ -185,6 +176,10 @@ export function ToolChip({ tool }: { tool: string }) {
         <img
           src={logoSrc}
           alt=""
+          width={14}
+          height={14}
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
           className="w-3.5 h-3.5 object-contain shrink-0"
         />

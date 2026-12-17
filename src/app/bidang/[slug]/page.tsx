@@ -62,7 +62,6 @@ export default async function BidangDetailPage({
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-zinc-900">
-      {/* Sticky Minimal Top Navigation Bar */}
       <header className="sticky top-0 z-30 border-b border-zinc-100 bg-white/95 backdrop-blur-md">
         <div className="site-container h-14 sm:h-16 flex items-center justify-between gap-3">
           <Link
@@ -95,10 +94,8 @@ export default async function BidangDetailPage({
         </div>
       </header>
 
-      {/* Spacious Cardless Editorial Content */}
       <main className="flex-1 site-container py-7 sm:py-12">
         <article className="max-w-3xl mx-auto space-y-8 sm:space-y-10">
-          {/* Hero Header */}
           <header className="space-y-4 pb-6 border-b border-zinc-100">
             <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-zinc-950 leading-[1.12]">
               {bidang.name}
@@ -112,14 +109,12 @@ export default async function BidangDetailPage({
             </div>
           </header>
 
-          {/* Curriculum Summary */}
           <section>
             <p className="text-sm sm:text-base text-zinc-700 leading-relaxed">
               {bidang.summary}
             </p>
           </section>
 
-          {/* Core & Supporting Competencies */}
           <section className="pt-6 border-t border-zinc-100 space-y-5">
             <div className="space-y-3">
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
@@ -148,7 +143,6 @@ export default async function BidangDetailPage({
             </div>
           </section>
 
-          {/* Career Prospects */}
           <section className="pt-6 border-t border-zinc-100 space-y-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
               Prospek Karir
@@ -165,7 +159,6 @@ export default async function BidangDetailPage({
             </div>
           </section>
 
-          {/* Tools & Technologies */}
           <section className="pt-6 border-t border-zinc-100 space-y-3">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
               Tools &amp; Teknologi ({bidang.tools.length})
@@ -177,7 +170,6 @@ export default async function BidangDetailPage({
             </div>
           </section>
 
-          {/* Related Cross-Discipline Projects */}
           <section className="pt-6 border-t border-zinc-100 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
@@ -207,7 +199,6 @@ export default async function BidangDetailPage({
         </article>
       </main>
 
-      {/* Ultra-Compact Bottom Bar (No Card Boxes, Linear Next Step) */}
       <footer className="border-t border-zinc-200/70 bg-[#FAFAFA] py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="site-container max-w-3xl mx-auto flex items-center justify-between gap-3 text-xs">
           <Link

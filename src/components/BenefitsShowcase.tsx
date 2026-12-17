@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { STUDENT_BENEFITS } from "@/data/dtpContent";
 
@@ -31,8 +31,10 @@ const AUTO_DURATION_MS = 3000;
 const MANUAL_READ_DURATION_MS = 9000;
 
 export default function BenefitsShowcase() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [manualSelection, setManualSelection] = useState(false);
   const [cycleKey, setCycleKey] = useState(0);
 
@@ -41,7 +43,27 @@ export default function BenefitsShowcase() {
     : AUTO_DURATION_MS;
 
   useEffect(() => {
-    if (isPaused) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") setIsVisible(false);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      obs.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || !isVisible) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -56,7 +78,7 @@ export default function BenefitsShowcase() {
     }, currentDurationMs);
 
     return () => window.clearTimeout(timer);
-  }, [isPaused, activeIndex, currentDurationMs, cycleKey]);
+  }, [isPaused, isVisible, activeIndex, currentDurationMs, cycleKey]);
 
   const handleManualSelect = (idx: number) => {
     setActiveIndex(idx);
@@ -67,8 +89,7 @@ export default function BenefitsShowcase() {
   const activeBenefit = STUDENT_BENEFITS[activeIndex] ?? STUDENT_BENEFITS[0];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-      {/* Left: Auto-Crossfade Synced Practice Photo */}
+    <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
       <div className="lg:col-span-5">
         <div className="relative rounded-3xl overflow-hidden bg-zinc-200 shadow-lg shadow-zinc-950/[0.06] ring-1 ring-zinc-200/80 aspect-[4/3] lg:aspect-[5/4.4] lg:max-h-[450px]">
           {BENEFIT_PHOTOS.map((photo, idx) => {
@@ -78,7 +99,8 @@ export default function BenefitsShowcase() {
                 key={photo.src}
                 src={photo.src}
                 alt={photo.alt}
-                loading={idx === 0 ? "eager" : "lazy"}
+                loading="lazy"
+                decoding="async"
                 aria-hidden={!isCurrent}
                 className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
                   isCurrent
@@ -94,7 +116,6 @@ export default function BenefitsShowcase() {
             aria-hidden="true"
           />
 
-          {/* Bottom Floating Status & Pause/Play Control */}
           <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md shadow-xs max-w-[82%]">
               <span className="text-[11px] font-bold text-[#D6001C] tabular-nums shrink-0">
@@ -125,7 +146,6 @@ export default function BenefitsShowcase() {
         </div>
       </div>
 
-      {/* Right: Expanding Focus List (Opsi A) */}
       <div className="lg:col-span-7 space-y-4 sm:space-y-6">
         <div className="space-y-1.5">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
@@ -136,7 +156,6 @@ export default function BenefitsShowcase() {
           </h3>
         </div>
 
-        {/* Mobile Horizontal 01-05 Selector (Joined Inactive Tabs + Seamless Active Detail, < lg) */}
         <div className="lg:hidden space-y-4">
           <div
             className="grid grid-cols-5"
@@ -183,7 +202,6 @@ export default function BenefitsShowcase() {
             })}
           </div>
 
-          {/* Seamless Unboxed Content Below Active Number */}
           <div className="pt-1 space-y-2">
             <h4 className="text-base font-semibold text-zinc-950 leading-snug">
               {activeBenefit.title}
@@ -207,7 +225,6 @@ export default function BenefitsShowcase() {
           </div>
         </div>
 
-        {/* Desktop Expanding Focus List (lg+) */}
         <div
           className="hidden lg:block space-y-2"
           role="tablist"
@@ -254,7 +271,6 @@ export default function BenefitsShowcase() {
                   </div>
                 </div>
 
-                {/* Synced Progress Line */}
                 {isActive && (
                   <div
                     className="absolute bottom-0 inset-x-0 h-[2.5px] bg-zinc-100"

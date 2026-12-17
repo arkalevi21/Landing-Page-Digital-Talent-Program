@@ -35,6 +35,13 @@ const PROJECT_ICONS = [
 
 const BIDANG_BY_CODE = new Map(BIDANG_SPECS.map((b) => [b.code, b]));
 
+const PROJECTS_BY_BIDANG = new Map<string, (typeof COLLABORATION_PROJECTS)[number][]>(
+  BIDANG_SPECS.map((b) => [
+    b.code,
+    COLLABORATION_PROJECTS.filter((p) => p.involvedCodes.includes(b.code)),
+  ])
+);
+
 export default function BidangExplorerSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [highlightedMobileCode, setHighlightedMobileCode] = useState<string | null>(
@@ -86,6 +93,7 @@ export default function BidangExplorerSection() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       const t = e.target as HTMLElement | null;
       if (t) {
         const tag = t.tagName;
@@ -157,7 +165,6 @@ export default function BidangExplorerSection() {
       className="bg-white py-12 sm:py-16 lg:py-20 scroll-mt-20"
     >
       <div className="site-container space-y-8 sm:space-y-10">
-        {/* Header — typography first, minimal chrome */}
         <div
           ref={carouselTopRef}
           className="scroll-mt-24 flex flex-col sm:flex-row sm:items-end justify-between gap-6"
@@ -210,7 +217,6 @@ export default function BidangExplorerSection() {
           </div>
         </div>
 
-        {/* Mobile: Vertical Compact List (Each links to dedicated spacious detail page) */}
         <div className="sm:hidden space-y-2.5">
           {BIDANG_SPECS.map((bidang) => {
             const isHighlighted = highlightedMobileCode === bidang.code;
@@ -251,9 +257,7 @@ export default function BidangExplorerSection() {
           })}
         </div>
 
-        {/* Tablet & Desktop: Tab Strip + Interactive Carousel */}
         <div className="hidden sm:block space-y-4">
-          {/* Quick Selectable Bidang Tabs: 1-row swipeable on mobile, wrapped on sm+ */}
           <div
             ref={tabStripRef}
             className="relative flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory overscroll-x-contain -mx-4 px-4 scroll-px-4 pr-6 sm:mx-0 sm:px-0 sm:pr-0 py-1.5"
@@ -296,156 +300,141 @@ export default function BidangExplorerSection() {
             aria-roledescription="carousel"
             aria-label="9 Bidang Keahlian DTP"
           >
-            {/* Subtle top accent bar */}
             <div
               className="h-1 w-full bg-gradient-to-r from-[#D6001C] via-[#FB7185] to-zinc-200"
               aria-hidden="true"
             />
 
-            <div
-              className="flex items-start sm:items-stretch transition-transform duration-[520ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
-              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-            >
-              {BIDANG_SPECS.map((bidang, idx) => {
-                const relatedProjects = COLLABORATION_PROJECTS.filter((p) =>
-                  p.involvedCodes.includes(bidang.code)
-                );
-                const isInactiveSlide = idx !== activeIndex;
+            {(() => {
+              const bidang = BIDANG_SPECS[activeIndex] ?? BIDANG_SPECS[0];
+              const relatedProjects = PROJECTS_BY_BIDANG.get(bidang.code) ?? [];
 
-                return (
-                  <article
-                    key={bidang.code}
-                    className={`w-full shrink-0 p-4 sm:p-8 lg:p-10 flex flex-col gap-4 sm:gap-7 ${
-                      isInactiveSlide ? "max-h-[340px] overflow-hidden sm:max-h-none" : ""
-                    }`}
-                  >
-                    {/* Slide header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-zinc-100">
-                      <h3 className="text-xl sm:text-2xl lg:text-[28px] font-semibold text-zinc-950 tracking-tight leading-[1.15]">
-                        {bidang.name}
-                      </h3>
+              return (
+                <article
+                  key={bidang.code}
+                  className="w-full p-4 sm:p-8 lg:p-10 flex flex-col gap-4 sm:gap-7 animate-[fadeSlide_260ms_ease-out]"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-zinc-100">
+                    <h3 className="text-xl sm:text-2xl lg:text-[28px] font-semibold text-zinc-950 tracking-tight leading-[1.15]">
+                      {bidang.name}
+                    </h3>
 
-                      <div className="self-start sm:self-center shrink-0 flex flex-col items-start sm:items-end gap-1">
-                        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400">
-                          Mitra Pendamping
-                        </span>
-                        <PartnerMark
-                          bidang={bidang}
-                          size="md"
-                          align="responsive-end"
-                        />
+                    <div className="self-start sm:self-center shrink-0 flex flex-col items-start sm:items-end gap-1">
+                      <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-400">
+                        Mitra Pendamping
+                      </span>
+                      <PartnerMark
+                        bidang={bidang}
+                        size="md"
+                        align="responsive-end"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10">
+                    <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+                      <div className="space-y-2 max-w-2xl">
+                        <p className="text-sm sm:text-base font-semibold text-zinc-950 leading-snug">
+                          <span className="inline-block mr-2 px-2 py-0.5 rounded-md bg-red-50 text-[#D6001C] text-[10px] font-semibold uppercase tracking-wider align-middle">
+                            Gambaran Singkat
+                          </span>
+                          {bidang.simpleSummary}
+                        </p>
+                        <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                          {bidang.summary}
+                        </p>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                          Kompetensi Inti
+                        </h4>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                          {bidang.coreSkills.map((skill) => (
+                            <li
+                              key={skill}
+                              className="flex items-start gap-2.5 text-sm text-zinc-800"
+                            >
+                              <SkillBadgeIcon skill={skill} />
+                              <span className="leading-snug pt-0.5">{skill}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="hidden sm:block pt-1 border-l-2 border-[#D6001C]/30 pl-3">
+                        <p className="text-xs text-zinc-500 leading-relaxed">
+                          <span className="font-semibold text-zinc-700">
+                            Kompetensi Pendukung ·{" "}
+                          </span>
+                          {bidang.supportingSkills.join(" · ")}
+                        </p>
                       </div>
                     </div>
 
-                    {/* Slide body */}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10">
-                      {/* Left */}
-                      <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-                        <div className="space-y-2 max-w-2xl">
-                          <p className="text-sm sm:text-base font-semibold text-zinc-950 leading-snug">
-                            <span className="inline-block mr-2 px-2 py-0.5 rounded-md bg-red-50 text-[#D6001C] text-[10px] font-semibold uppercase tracking-wider align-middle">
-                              Gambaran Singkat
+                    <div className="lg:col-span-5 lg:border-l lg:border-zinc-100 lg:pl-8 space-y-4 sm:space-y-5">
+                      <div className="space-y-2.5">
+                        <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                          Prospek Karir
+                        </h4>
+                        <div className="flex flex-wrap gap-1.5">
+                          {bidang.careerProspects.map((career) => (
+                            <span
+                              key={career}
+                              className="px-2.5 py-1 rounded-full bg-white text-zinc-900 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-xs font-medium"
+                            >
+                              {career}
                             </span>
-                            {bidang.simpleSummary}
-                          </p>
-                          <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                            {bidang.summary}
-                          </p>
-                        </div>
-
-                        <div className="space-y-3">
-                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                            Kompetensi Inti
-                          </h4>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-                            {bidang.coreSkills.map((skill) => (
-                              <li
-                                key={skill}
-                                className="flex items-start gap-2.5 text-sm text-zinc-800"
-                              >
-                                <SkillBadgeIcon skill={skill} />
-                                <span className="leading-snug pt-0.5">{skill}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="hidden sm:block pt-1 border-l-2 border-[#D6001C]/30 pl-3">
-                          <p className="text-xs text-zinc-500 leading-relaxed">
-                            <span className="font-semibold text-zinc-700">
-                              Kompetensi Pendukung ·{" "}
-                            </span>
-                            {bidang.supportingSkills.join(" · ")}
-                          </p>
+                          ))}
                         </div>
                       </div>
 
-                      {/* Right */}
-                      <div className="lg:col-span-5 lg:border-l lg:border-zinc-100 lg:pl-8 space-y-4 sm:space-y-5">
+                      <div className="space-y-5">
                         <div className="space-y-2.5">
                           <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                            Prospek Karir
+                            Tools &amp; Teknologi
                           </h4>
                           <div className="flex flex-wrap gap-1.5">
-                            {bidang.careerProspects.map((career) => (
-                              <span
-                                key={career}
-                                className="px-2.5 py-1 rounded-full bg-white text-zinc-900 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] text-xs font-medium"
-                              >
-                                {career}
-                              </span>
+                            {bidang.tools.map((tool) => (
+                              <ToolChip key={tool} tool={tool} />
                             ))}
                           </div>
                         </div>
 
-                        <div className="space-y-5">
-                          <div className="space-y-2.5">
+                        <div className="space-y-2.5 pt-3 border-t border-zinc-100">
+                          <div className="flex items-center justify-between gap-2">
                             <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                              Tools &amp; Teknologi
+                              Terlibat di Proyek Terpadu
                             </h4>
-                            <div className="flex flex-wrap gap-1.5">
-                              {bidang.tools.map((tool) => (
-                                <ToolChip key={tool} tool={tool} />
-                              ))}
-                            </div>
+                            <a
+                              href="#proyek-terpadu"
+                              className="text-[11px] font-semibold text-[#D6001C] hover:underline"
+                            >
+                              {relatedProjects.length} proyek
+                            </a>
                           </div>
-
-                          <div className="space-y-2.5 pt-3 border-t border-zinc-100">
-                            <div className="flex items-center justify-between gap-2">
-                              <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                                Terlibat di Proyek Terpadu
-                              </h4>
-                              <a
-                                href="#proyek-terpadu"
-                                className="text-[11px] font-semibold text-[#D6001C] hover:underline"
+                          <div className="flex flex-wrap gap-1.5">
+                            {relatedProjects.map((p) => (
+                              <button
+                                key={p.title}
+                                type="button"
+                                onClick={() => jumpToProject(p.title)}
+                                className="px-2.5 py-1 rounded-lg bg-[#F7F7F8] hover:bg-zinc-100 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200/70 transition-colors cursor-pointer"
                               >
-                                {relatedProjects.length} proyek
-                              </a>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {relatedProjects.map((p) => (
-                                <button
-                                  key={p.title}
-                                  type="button"
-                                  onClick={() => jumpToProject(p.title)}
-                                  className="px-2.5 py-1 rounded-lg bg-[#F7F7F8] hover:bg-zinc-100 text-[11px] font-medium text-zinc-700 ring-1 ring-zinc-200/70 transition-colors cursor-pointer"
-                                >
-                                  {p.title}
-                                </button>
-                              ))}
-                            </div>
+                                {p.title}
+                              </button>
+                            ))}
                           </div>
                         </div>
                       </div>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
+                  </div>
+                </article>
+              );
+            })()}
           </div>
         </div>
 
-        {/* Projects — Calm Spotlight + Interactive 01–10 Index */}
         <div
           id="proyek-terpadu"
           ref={projectsRef}
@@ -464,7 +453,6 @@ export default function BidangExplorerSection() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left: 01–10 List (Active item has NO card/bg; inactive items are cards) */}
             <div className="lg:col-span-5 flex flex-col gap-2">
               {COLLABORATION_PROJECTS.map((proj, projIdx) => {
                 const isSelected = proj.title === spotlightProject.title;
@@ -510,7 +498,6 @@ export default function BidangExplorerSection() {
                       )}
                     </button>
 
-                    {/* Mobile / Tablet Inline Seamless Content (No card/bg) */}
                     {isSelected && (
                       <div className="lg:hidden pt-2.5 pb-4 pl-3.5 pr-2 mb-1 space-y-3.5">
                         <p className="text-sm text-zinc-600 leading-relaxed">
@@ -557,7 +544,6 @@ export default function BidangExplorerSection() {
               )}
             </div>
 
-            {/* Right (Desktop): Seamless Unboxed Project Detail */}
             <div className="hidden lg:flex lg:col-span-7 flex-col justify-between gap-7 pt-1">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-4">
@@ -600,7 +586,6 @@ export default function BidangExplorerSection() {
                 </p>
               </div>
 
-              {/* Involved Disciplines */}
               <div className="space-y-2.5 pt-5 border-t border-zinc-100">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                   Bidang Terlibat
@@ -627,19 +612,6 @@ export default function BidangExplorerSection() {
         </div>
       </div>
 
-      {/* Tiny keyframe for counter tick */}
-      <style jsx>{`
-        @keyframes fadeSlide {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-      `}</style>
     </section>
   );
 }

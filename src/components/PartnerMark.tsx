@@ -12,12 +12,14 @@ interface PartnerMarkProps {
   >;
   size?: "sm" | "md";
   align?: "center" | "responsive-end";
+  loading?: "eager" | "lazy";
 }
 
 export default function PartnerMark({
   bidang,
   size = "md",
   align = "center",
+  loading = "lazy",
 }: PartnerMarkProps) {
   const heightClass =
     size === "sm"
@@ -28,6 +30,8 @@ export default function PartnerMark({
     <img
       src={bidang.partnerLogo}
       alt={bidang.partner}
+      loading={loading}
+      decoding="async"
       className={`${heightClass} w-auto object-contain shrink-0 ${
         bidang.partnerLogoRounded ? "rounded-md" : ""
       }`}

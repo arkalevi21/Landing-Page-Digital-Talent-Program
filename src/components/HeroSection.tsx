@@ -7,15 +7,17 @@ const AUDIENCE_ICONS = [GraduationCap, Users, BookOpenCheck, Briefcase] as const
 export default function HeroSection() {
   return (
     <section className="relative bg-white overflow-hidden">
-      {/* Subtle light red radial glow */}
       <div
-        className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#D6001C]/[0.04] blur-3xl"
+        className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(214,0,28,0.06) 0%, rgba(214,0,28,0) 70%)",
+        }}
         aria-hidden="true"
       />
 
       <div className="relative site-container pt-5 pb-10 sm:pt-8 sm:pb-12 lg:pt-12 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 xl:gap-14 items-center">
-          {/* Left Content — Clean without top eyebrow pill */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             <div className="space-y-3.5 sm:space-y-4">
               <h1 className="text-[30px] sm:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-tight text-zinc-950 leading-[1.08]">
@@ -50,23 +52,28 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Layered Modern Visual Collage (DSC05584 diagonal + Fiber Optic hands-on) */}
           <div className="lg:col-span-6 relative">
             <div className="relative max-w-[640px] lg:ml-auto">
-              {/* Primary Campus Frame */}
               <div className="rounded-3xl overflow-hidden bg-zinc-100 shadow-2xl shadow-zinc-950/10 ring-1 ring-zinc-950/5">
                 <img
                   src="/media/kampus-hero.webp"
                   alt="Gedung utama SMK Telkom Sidoarjo"
+                  width={1400}
+                  height={963}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full aspect-[16/11] object-cover"
                 />
               </div>
 
-              {/* Secondary Offset Practice Frame (clean, no fabricated label) */}
               <div className="hidden sm:block absolute -bottom-6 -left-3 lg:-left-5 w-44 lg:w-52 xl:w-60 rounded-2xl overflow-hidden bg-white p-1.5 shadow-xl shadow-zinc-950/12 ring-1 ring-zinc-200/80">
                 <img
                   src="/media/praktek-fiber-fokus.webp"
                   alt="Siswa SMK Telkom Sidoarjo melakukan tes praktik terminasi fiber optik"
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full aspect-[4/3] object-cover rounded-xl"
                 />
               </div>
@@ -74,7 +81,6 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Clean Metrics Row */}
         <div className="mt-10 sm:mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
           {HERO_METRICS.map((metric) => (
             <div
@@ -94,10 +100,8 @@ export default function HeroSection() {
           ))}
         </div>
 
-        {/* Interactive Partner Logo Strip — clicking selects matching bidang */}
         <HeroPartnerStrip />
 
-        {/* Audience Role Shortcuts — 1-click navigation per visitor segment */}
         <div
           id="jalur-peran"
           className="mt-9 sm:mt-11 pt-7 sm:pt-9 border-t border-zinc-100 space-y-4 sm:space-y-5 scroll-mt-24"

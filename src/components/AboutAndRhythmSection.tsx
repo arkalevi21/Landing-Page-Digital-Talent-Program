@@ -127,7 +127,6 @@ export default function AboutAndRhythmSection() {
       className="bg-[#F7F7F8] py-12 sm:py-16 lg:py-24 scroll-mt-20"
     >
       <div className="site-container space-y-12 sm:space-y-14 lg:space-y-20">
-        {/* BEAT 1: Editorial Intro + Full-Width Paradigm Shift Stage (Zero Orphan Wrap) */}
         <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-10">
             <div className="space-y-2">
@@ -147,9 +146,7 @@ export default function AboutAndRhythmSection() {
             </p>
           </div>
 
-          {/* Full-Width Paradigm Shift Stage */}
           <div className="rounded-3xl bg-white ring-1 ring-zinc-200/80 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* Old Way (Left 4 cols) */}
             <div className="lg:col-span-4 p-5 sm:p-7 bg-[#FAFAFB] border-b lg:border-b-0 lg:border-r border-zinc-200/80 flex flex-col justify-between gap-3 sm:gap-4">
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
                 Pola Lama
@@ -164,7 +161,6 @@ export default function AboutAndRhythmSection() {
               </div>
             </div>
 
-            {/* New Standard (Right 8 cols) — Dedicated Grid + Outcome Track (Never Wraps Awkwardly) */}
             <div className="lg:col-span-8 p-5 sm:p-7 bg-white flex flex-col justify-between gap-4 sm:gap-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D6001C]">
@@ -176,7 +172,6 @@ export default function AboutAndRhythmSection() {
               </div>
 
               <div className="flex flex-col lg:flex-row lg:items-center gap-3.5">
-                {/* 4 Pillars balanced grid */}
                 <div className="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
                   {MODERN_PILLARS.map((pillar) => (
                     <div
@@ -193,7 +188,6 @@ export default function AboutAndRhythmSection() {
                   ))}
                 </div>
 
-                {/* Dedicated Connector + Outcome Block */}
                 <div className="flex items-center justify-center lg:justify-start gap-2.5 shrink-0">
                   <ArrowRight
                     className="hidden lg:block w-4 h-4 text-[#D6001C] shrink-0"
@@ -212,10 +206,8 @@ export default function AboutAndRhythmSection() {
           </div>
         </div>
 
-        {/* BEAT 2: Interactive Synced Auto-Crossfade Photo + Expanding 5 Benefits */}
         <BenefitsShowcase />
 
-        {/* BEAT 3: Connected Weekly Rhythm (Rabu → Kamis) with Visual Accent Bars & 2-Col Focus */}
         <div className="space-y-7">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-1">
@@ -231,7 +223,6 @@ export default function AboutAndRhythmSection() {
             </p>
           </div>
 
-          {/* Mobile Segmented Switcher (Rabu vs Kamis) — Native Tab Feel */}
           <div className="md:hidden space-y-4">
             <div
               className="grid grid-cols-2 rounded-2xl bg-white p-1 ring-1 ring-zinc-200/80 shadow-xs"
@@ -285,9 +276,7 @@ export default function AboutAndRhythmSection() {
             )}
           </div>
 
-          {/* Desktop 2-Column Rhythm */}
           <div className="hidden md:grid relative grid-cols-2 gap-7 lg:gap-8 items-stretch">
-            {/* Floating Connector Pill between Rabu & Kamis on desktop */}
             <div
               aria-hidden="true"
               className="hidden md:flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded-full bg-white ring-1 ring-zinc-200 shadow-md text-[#D6001C] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"

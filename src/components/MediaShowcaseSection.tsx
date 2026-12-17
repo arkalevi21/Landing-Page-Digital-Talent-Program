@@ -129,7 +129,6 @@ export default function MediaShowcaseSection() {
 
   return (
     <section id="dokumentasi" className="scroll-mt-20">
-      {/* Light Surface: Curated Photo Gallery */}
       <div className="bg-[#F7F7F8] py-12 sm:py-16 lg:py-24">
         <div className="site-container space-y-6 sm:space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
@@ -184,7 +183,6 @@ export default function MediaShowcaseSection() {
             </div>
           </div>
 
-          {/* Balanced Bento Grid respecting portrait orientation & zero-gap rows */}
           <div
             className={`grid grid-cols-2 ${
               filter === "Fasilitas Kampus" ? "lg:grid-cols-3" : "lg:grid-cols-4"
@@ -263,7 +261,6 @@ export default function MediaShowcaseSection() {
         </div>
       </div>
 
-      {/* Clean Light Surface: Vertical 9:16 Practice Video Reels */}
       <div className="bg-white border-t border-zinc-100 py-12 sm:py-16 lg:py-20">
         <div className="site-container space-y-6 sm:space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -303,7 +300,7 @@ export default function MediaShowcaseSection() {
                       playsInline
                       loop
                       muted
-                      preload="metadata"
+                      preload="none"
                       onEnded={() => setPlayingReelId(null)}
                       className="w-full h-full object-cover"
                     />
@@ -373,7 +370,6 @@ export default function MediaShowcaseSection() {
         </div>
       </div>
 
-      {/* Frameless Modern Lightbox Modal */}
       {activePhoto && lightboxIndex !== null && (
         <div
           className="fixed inset-0 z-50 h-dvh overscroll-contain bg-zinc-950/92 backdrop-blur-xl flex flex-col justify-between p-4 sm:p-6 pb-[max(1rem,env(safe-area-inset-bottom))] animate-fade-in"
@@ -382,7 +378,6 @@ export default function MediaShowcaseSection() {
           aria-label={activePhoto.alt}
           onClick={() => setLightboxIndex(null)}
         >
-          {/* Floating Top Controls */}
           <div
             className="max-w-6xl w-full mx-auto flex items-center justify-between gap-4"
             onClick={(e) => e.stopPropagation()}
@@ -405,7 +400,6 @@ export default function MediaShowcaseSection() {
             </button>
           </div>
 
-          {/* Frameless Center Stage */}
           <div
             className="flex-1 min-h-0 flex items-center justify-center gap-4 sm:gap-6 my-4 max-w-6xl w-full mx-auto"
             onClick={(e) => e.stopPropagation()}
@@ -450,7 +444,6 @@ export default function MediaShowcaseSection() {
             </button>
           </div>
 
-          {/* Bottom Controls + Thumbnail Strip */}
           <div
             className="max-w-4xl w-full mx-auto space-y-3"
             onClick={(e) => e.stopPropagation()}
@@ -504,6 +497,8 @@ export default function MediaShowcaseSection() {
                     <img
                       src={thumb.src}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>

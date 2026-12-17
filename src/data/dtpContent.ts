@@ -5,7 +5,6 @@ export interface BidangSpec {
   shortName: string;
   partner: string;
   partnerLogo?: string;
-  /** Optional companion label shown beside or below the logo */
   partnerLabel?: string;
   partnerLabelPosition?: "side" | "bottom";
   partnerLogoClass?: {
@@ -95,13 +94,6 @@ export const STUDENT_BENEFITS = [
     title: "Career Preparation",
     desc: "Pendampingan kesiapan karier termasuk penyusunan CV, GitHub, dan profil LinkedIn.",
   },
-] as const;
-
-export const PROGRAM_FOUNDATIONS = [
-  "Analisis judul PKL 4 tahun terakhir",
-  "Evaluasi PKL",
-  "Kebutuhan mitra industri",
-  "Kebutuhan lomba",
 ] as const;
 
 export const LEARNING_RHYTHM = [

@@ -1,27 +1,13 @@
-"use client";
-
 import { ArrowRight, ArrowUp, ArrowUpRight, Check } from "lucide-react";
-import PartnerMark from "@/components/PartnerMark";
+import FooterPartnerLogos from "@/components/FooterPartnerLogos";
 import {
-  BIDANG_SPECS,
   ECOSYSTEM_ROLES,
   PORTAL_LOGIN_URL,
 } from "@/data/dtpContent";
 
 export default function CtaAndFooter() {
-  const handleSelectPartner = (code: string) => {
-    window.dispatchEvent(
-      new CustomEvent("dtp:select-bidang", { detail: { code } })
-    );
-    const target = document.getElementById("bidang");
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <div className="bg-white">
-      {/* Ecosystem Section: Internal Teachers & Industry Collaboration (Gray Surface) */}
       <section
         id="ekosistem-peran"
         className="bg-[#F7F7F8] py-10 sm:py-14 lg:py-16 scroll-mt-20"
@@ -42,7 +28,6 @@ export default function CtaAndFooter() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-7">
-            {/* Teacher Card */}
             <div className="rounded-3xl bg-white p-5 sm:p-7 ring-1 ring-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -78,7 +63,6 @@ export default function CtaAndFooter() {
             </ul>
           </div>
 
-          {/* Industry Collaboration Card */}
           <div className="rounded-3xl bg-gradient-to-br from-[#FFF6F7] via-white to-white p-5 sm:p-7 ring-1 ring-[#D6001C]/20 flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -132,12 +116,13 @@ export default function CtaAndFooter() {
         </div>
       </section>
 
-      {/* Clean Seamless Editorial CTA Section (White Canvas, No Card) */}
       <div className="bg-white">
         <div className="site-container relative py-10 sm:py-14 lg:py-16 overflow-x-clip">
         <img
           src="/brand/DTP_TechAccent_45mm_VEKTOR.svg"
           alt=""
+          loading="lazy"
+          decoding="async"
           aria-hidden="true"
           className="pointer-events-none select-none hidden md:block absolute right-0 top-1/2 -translate-y-1/2 h-56 w-auto opacity-[0.05]"
         />
@@ -174,23 +159,24 @@ export default function CtaAndFooter() {
       </div>
       </div>
 
-      {/* Clean Institutional Footer */}
       <footer className="border-t border-zinc-200/70 bg-[#FAFAFA]">
         <div className="site-container py-6 sm:py-8 space-y-4 sm:space-y-5">
-          {/* Top Row: Compact Brand Info + 2-Col Navigation */}
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 lg:gap-8">
-            {/* Brand + Operational School Info */}
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-3">
                 <img
                   src="/brand/DTP_Lengkap.svg"
                   alt="Logo Digital Talent Program SMK Telkom Sidoarjo"
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 sm:h-11 w-auto"
                 />
                 <span className="h-6 w-px bg-zinc-200" aria-hidden="true" />
                 <img
-                  src="/brand/logo-smktelkomsdj.png"
+                  src="/brand/logo-smktelkomsdj.webp"
                   alt="Logo SMK Telkom Sidoarjo"
+                  loading="lazy"
+                  decoding="async"
                   className="h-8 sm:h-9 w-auto object-contain"
                 />
               </div>
@@ -199,7 +185,6 @@ export default function CtaAndFooter() {
               </p>
             </div>
 
-            {/* Compact Navigation */}
             <div className="space-y-2 shrink-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
                 Navigasi
@@ -238,24 +223,11 @@ export default function CtaAndFooter() {
             </div>
           </div>
 
-          {/* Middle Row: Full-Width Partner Strip (1-row horizontal peek on mobile, wrap on sm+) */}
           <div className="pt-4 border-t border-zinc-200/70 space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
               Mitra Pendamping
             </p>
-            <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-between overflow-x-auto sm:overflow-visible no-scrollbar snap-x snap-mandatory overscroll-x-contain -mx-4 px-4 scroll-px-4 pr-6 sm:mx-0 sm:px-0 sm:pr-0 py-1 gap-x-5 sm:gap-x-6 gap-y-3">
-              {BIDANG_SPECS.map((b) => (
-                <button
-                  key={b.code}
-                  type="button"
-                  onClick={() => handleSelectPartner(b.code)}
-                  title={`Lihat bidang ${b.name} bersama ${b.partner}`}
-                  className="shrink-0 snap-start min-h-[44px] inline-flex items-center justify-center opacity-85 hover:opacity-100 hover:scale-[1.03] transition-all cursor-pointer rounded-lg px-1 py-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
-                >
-                  <PartnerMark bidang={b} size="sm" />
-                </button>
-              ))}
-            </div>
+            <FooterPartnerLogos />
           </div>
 
           <div className="pt-4 pb-[env(safe-area-inset-bottom)] border-t border-zinc-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-zinc-500">

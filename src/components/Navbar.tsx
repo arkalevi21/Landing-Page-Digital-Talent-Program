@@ -75,7 +75,6 @@ export default function Navbar() {
               : "site-container h-16 sm:h-20 rounded-none bg-white/95 backdrop-blur-sm border-b border-zinc-100"
           }`}
         >
-          {/* Brand Logo: Horizontal when top-docked, DTP_Lengkap when floating */}
           <a
             href="#"
             className="flex items-center shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6001C]"
@@ -84,7 +83,8 @@ export default function Navbar() {
             <img
               src={scrolled ? "/brand/DTP_Lengkap.svg" : "/brand/DTP_Horizontal.svg"}
               alt="Digital Talent Program SMK Telkom Sidoarjo"
-              className={`w-auto transition-all duration-300 ${
+              decoding="async"
+              className={`w-auto transition-[height] duration-300 ${
                 scrolled
                   ? "h-7 sm:h-9"
                   : "h-[18px] sm:h-6 lg:h-7 xl:h-8"
@@ -92,7 +92,6 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Desktop Navigation — Clean light active indicator (no black pill) */}
           <nav
             className="hidden md:flex items-center gap-0.5 lg:gap-1"
             aria-label="Navigasi utama"
@@ -115,7 +114,6 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right CTA & Mobile Trigger */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={PORTAL_LOGIN_URL}
@@ -142,7 +140,6 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer with Backdrop */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 md:hidden bg-zinc-950/30 backdrop-blur-xs animate-fade-in"
@@ -183,7 +180,6 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Spacer for fixed top navbar */}
       <div className="h-16 sm:h-20" aria-hidden="true" />
     </>
   );

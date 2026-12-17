@@ -57,10 +57,8 @@ const PARENT_ICONS = [
   MessageSquareHeart,
 ] as const;
 
-/** X-coordinates (in %) matching 4-col top row (12.5, 37.5, 62.5, 87.5) & 8-col centered bottom row (25, 50, 75) */
 const TRACK_NODE_X = [12.5, 25, 37.5, 50, 62.5, 75, 87.5] as const;
 
-/** Normalized pathLength progress up to each milestone along the SVG track */
 const TRACK_PROGRESS = [0.135, 0.258, 0.382, 0.506, 0.63, 0.754, 0.878] as const;
 
 const ROAD_PATH =
@@ -117,7 +115,6 @@ export default function RoadmapAndParentsSection() {
         }`}
       >
 
-        {/* Calm editorial eyebrow + minimal icon */}
         <div className="flex items-center justify-between gap-2">
           <p
             className={`text-[9.5px] xl:text-[10px] font-semibold uppercase tracking-[0.12em] xl:tracking-[0.14em] tabular-nums ${
@@ -155,10 +152,8 @@ export default function RoadmapAndParentsSection() {
 
   return (
     <div id="roadmap" className="scroll-mt-20 overflow-x-clip">
-      {/* Section: 7-Stage Roadmap (Gray Surface) */}
       <section className="bg-[#F7F7F8] pt-12 pb-12 sm:pt-16 sm:pb-14 lg:pt-24 lg:pb-14">
         <div className="site-container">
-          {/* Long Roadmap 01 - 07 with Edge-to-Edge Racing Track */}
           <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-xl space-y-2">
@@ -192,16 +187,12 @@ export default function RoadmapAndParentsSection() {
             </div>
           </div>
 
-          {/* Desktop Edge-to-Edge Winding Racing Track (lg+) */}
           <div className="hidden lg:block pt-2">
-            {/* Top Row: Stages 01, 03, 05, 07 bottom-aligned cleanly to track stems */}
             <div className="grid grid-cols-4 gap-3.5 xl:gap-5 items-end">
               {TOP_STAGE_INDICES.map((idx) => renderStageCard(idx))}
             </div>
 
-            {/* Full-Bleed Asphalt Racing Track + 7 Waypoint Pins */}
             <div className="relative h-[140px] w-full select-none">
-              {/* Left edge continuation from viewport left to x=0, y=105px */}
               <svg
                 aria-hidden="true"
                 preserveAspectRatio="none"
@@ -224,7 +215,6 @@ export default function RoadmapAndParentsSection() {
                 />
               </svg>
 
-              {/* Right edge continuation from x=1200, y=35px to viewport right */}
               <svg
                 aria-hidden="true"
                 preserveAspectRatio="none"
@@ -247,7 +237,6 @@ export default function RoadmapAndParentsSection() {
                 />
               </svg>
 
-              {/* Start & Finish Pill Markers on Track Edges */}
               <span
                 aria-hidden="true"
                 className="absolute left-0 top-[60px] px-2.5 py-0.5 rounded-full bg-zinc-900 text-[10px] font-semibold uppercase tracking-wider text-zinc-100 shadow-xs"
@@ -262,14 +251,12 @@ export default function RoadmapAndParentsSection() {
                 Finish
               </span>
 
-              {/* Main Winding SVG Track */}
               <svg
                 viewBox="0 0 1200 140"
                 preserveAspectRatio="none"
                 aria-hidden="true"
                 className="w-full h-full block overflow-visible"
               >
-                {/* Outer road shoulder / curb */}
                 <path
                   d={ROAD_PATH}
                   fill="none"
@@ -277,7 +264,6 @@ export default function RoadmapAndParentsSection() {
                   strokeWidth="34"
                   strokeLinecap="butt"
                 />
-                {/* Main dark asphalt road */}
                 <path
                   d={ROAD_PATH}
                   fill="none"
@@ -285,7 +271,6 @@ export default function RoadmapAndParentsSection() {
                   strokeWidth="26"
                   strokeLinecap="butt"
                 />
-                {/* Crisp white center lane dashes */}
                 <path
                   d={ROAD_PATH}
                   fill="none"
@@ -294,7 +279,6 @@ export default function RoadmapAndParentsSection() {
                   strokeWidth="2.5"
                   strokeDasharray="10 10"
                 />
-                {/* Red progress trail up to hovered/selected stage */}
                 <path
                   d={ROAD_PATH}
                   fill="none"
@@ -307,7 +291,6 @@ export default function RoadmapAndParentsSection() {
                 />
               </svg>
 
-              {/* Vertical Connector Stems + Interactive Milestone Pins */}
               {LONG_ROADMAP.map((stage, idx) => {
                 const isTop = idx % 2 === 0;
                 const isFinale = idx === LONG_ROADMAP.length - 1;
@@ -325,7 +308,6 @@ export default function RoadmapAndParentsSection() {
                       height: "35px",
                     }}
                   >
-                    {/* Stem linking pin to card above or below */}
                     <span
                       aria-hidden="true"
                       className={`block mx-auto w-0.5 h-full transition-colors ${
@@ -377,7 +359,6 @@ export default function RoadmapAndParentsSection() {
               })}
             </div>
 
-            {/* Bottom Row: Stages 02, 04, 06 top-aligned cleanly to track stems */}
             <div className="grid grid-cols-8 gap-3.5 xl:gap-5 items-start">
               {BOTTOM_STAGE_INDICES.map(({ idx, colClass }) => (
                 <div key={LONG_ROADMAP[idx].step} className={`${colClass}`}>
@@ -387,9 +368,7 @@ export default function RoadmapAndParentsSection() {
             </div>
           </div>
 
-          {/* Mobile & Tablet Vertical Racing Track (< lg) */}
           <div className="lg:hidden relative space-y-3 sm:space-y-4">
-            {/* Continuous vertical asphalt road behind pins */}
             <div
               aria-hidden="true"
               className="absolute left-[13px] top-4 bottom-4 w-7 rounded-full bg-zinc-900 ring-4 ring-zinc-200/90 flex justify-center py-3"
@@ -486,10 +465,8 @@ export default function RoadmapAndParentsSection() {
         </div>
       </section>
 
-      {/* Selection & Parents: Separate Full-Bleed White/Gray Sections on Mobile, 2-Col White Cards on Gray Surface on Desktop */}
       <div id="orang-tua" className="lg:bg-[#F7F7F8] lg:pb-24 scroll-mt-24">
         <div className="lg:site-container grid grid-cols-1 lg:grid-cols-12 lg:gap-8 items-stretch">
-          {/* Left: Transparansi Pemetaan & Interactive DAT Donut (Mobile = White Section, Desktop = White Card) */}
           <section className="bg-white py-10 sm:py-12 lg:py-0 lg:col-span-7 lg:rounded-3xl lg:p-8 lg:ring-1 lg:ring-zinc-200/80 lg:shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between">
             <div className="max-lg:site-container flex-1 flex flex-col justify-between gap-6 sm:gap-7">
               <div className="space-y-6">
@@ -505,7 +482,6 @@ export default function RoadmapAndParentsSection() {
                   </p>
                 </div>
 
-              {/* Unified 3-Step Selection Strip */}
               <div className="grid grid-cols-3 divide-x divide-zinc-200/80 rounded-2xl bg-[#F8F8FA] ring-1 ring-zinc-200/70">
                 {SELECTION_HIGHLIGHTS.map((item) => (
                   <div key={item.label} className="px-2.5 py-2.5 sm:px-4 sm:py-3.5">
@@ -519,12 +495,10 @@ export default function RoadmapAndParentsSection() {
                 ))}
               </div>
 
-              {/* Interactive SVG Donut + Clean Breakdown List */}
               <div
                 className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 xl:gap-7 pt-1"
                 onMouseLeave={() => setActiveDatIdx(null)}
               >
-                {/* Interactive Donut Chart */}
                 <div className="relative w-36 h-36 xl:w-44 xl:h-44 shrink-0">
                   <svg
                     viewBox="0 0 180 180"
@@ -577,7 +551,6 @@ export default function RoadmapAndParentsSection() {
                     })}
                   </svg>
 
-                  {/* Center Readout */}
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-4 xl:px-5">
                     <span
                       className={`text-xl xl:text-2xl font-bold tabular-nums tracking-tight transition-colors ${
@@ -592,7 +565,6 @@ export default function RoadmapAndParentsSection() {
                   </div>
                 </div>
 
-                {/* Clean Interactive Breakdown Rows */}
                 <div className="flex-1 w-full">
                   <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
@@ -644,7 +616,6 @@ export default function RoadmapAndParentsSection() {
               </div>
             </div>
 
-              {/* Clean Editorial Left-Border Note for Career Counseling */}
               <div className="border-l-2 border-[#D6001C] pl-4 py-0.5">
                 <p className="text-xs sm:text-[13px] text-zinc-600 leading-relaxed">
                   <strong className="text-zinc-900 font-semibold">
@@ -656,7 +627,6 @@ export default function RoadmapAndParentsSection() {
             </div>
           </section>
 
-          {/* Right: 5 Roles of Parents (Mobile = Gray Section, Desktop = White Card) */}
           <section className="bg-[#F7F7F8] py-10 sm:py-12 lg:py-0 lg:bg-white lg:col-span-5 lg:rounded-3xl lg:p-8 lg:ring-1 lg:ring-zinc-200/80 lg:shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_28px_-14px_rgba(0,0,0,0.08)] flex flex-col justify-between">
             <div className="max-lg:site-container flex-1 flex flex-col justify-between gap-5 sm:gap-6">
               <div className="space-y-5 sm:space-y-6">
@@ -672,7 +642,6 @@ export default function RoadmapAndParentsSection() {
                   </p>
                 </div>
 
-                {/* Connected Vertical Thread (Accordion on < sm, always expanded on sm+) */}
                 <div className="relative space-y-1">
                   <div
                     aria-hidden="true"
@@ -734,7 +703,6 @@ export default function RoadmapAndParentsSection() {
         </div>
       </div>
 
-      {/* Dedicated Cardless Parent FAQ Section (White Surface on Mobile & Desktop) */}
       <section
         id="faq-orang-tua"
         className="bg-white py-10 sm:py-16 lg:py-20 scroll-mt-20"
